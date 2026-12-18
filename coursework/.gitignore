@@ -1,0 +1,18 @@
+# Course data stays local. Keep the original evaluation code under version control.
+Wanxiang_PV_Student*.zip
+train.csv
+history.csv
+forecast.csv
+local-data/
+
+# Local configuration, trained weights and temporary office files
+.env
+.env.*
+!.env.example
+*.ckpt
+*.joblib
+*.pkl
+*.pt
+*.pth
+~$*
+*.tmp

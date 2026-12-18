@@ -1,5 +1,7 @@
 [中文](README.md) | [English](README.en.md)
 
+**Tongji University · Stochastic Processes**　[Coursework guide (中文)](coursework/README.md) · [Q1](coursework/q1/) · [Q2](coursework/q2/) · [Q3](coursework/q3/)
+
 <div align="center">
 
 # 🌙 Mingyue · Wanxiang

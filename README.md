@@ -1,5 +1,7 @@
 [中文](README.md) | [English](README.en.md)
 
+**同济大学 · 随机过程期末作业**　[协作说明与分工](coursework/README.md) · [第一题](coursework/q1/) · [第二题](coursework/q2/) · [第三题](coursework/q3/)
+
 <div align="center">
 
 # 🌙 明月 · 万象
