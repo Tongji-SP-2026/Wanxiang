@@ -1,0 +1,8 @@
+{
+  "model": "AutoRidge",
+  "form": "y_pred = a*y(t-1d) + b*y(t-2d), no intercept",
+  "a": 0.513703574763887,
+  "b": 0.4862964252361129,
+  "R2": 1.0,
+  "max_abs_resid": 3.9968028886505635e-15
+}

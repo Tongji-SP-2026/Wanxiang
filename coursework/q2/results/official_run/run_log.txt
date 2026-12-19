@@ -1,0 +1,26 @@
+C:\Users\Administrator\Desktop\Wanxiang\packages\energy-expert>python -m uv run python examples/pvod_models_pipeline.py dataset/PVOD/station00.csv --models SeasonalNaive AutoRidge AutoLGBM --h 96 --step 96 --season-length 96 --num-samples 3 --top-k 3 --plot --output outputs/q2
+[I 2026-12-19 12:14:18,252] A new study created in memory with name: no-name-a106c882-f0a2-44fe-9714-bc28bb09c13f
+[I 2026-12-19 12:14:28,219] Trial 0 finished with value: 0.2238749544227492 and parameters: {'fit_intercept': False, 'alpha': 6.028030997340368, 'target_transforms_idx': 5, 'lags_idx': 0, 'lag_transforms_idx': 1}. Best is trial 0 with value: 0.2238749544227492.
+[I 2026-12-19 12:14:28,219] Trial 1 finished with value: inf and parameters: {'fit_intercept': True, 'alpha': 8.326365835633831, 'target_transforms_idx': 2, 'lags_idx': 0, 'lag_transforms_idx': 0}. Best is trial 0 with value: 0.2238749544227492.
+[I 2026-12-19 12:14:38,183] Trial 2 finished with value: 0.21366987683227473 and parameters: {'fit_intercept': False, 'alpha': 4.562047171833269, 'target_transforms_idx': 5, 'lags_idx': 1, 'lag_transforms_idx': 0}. Best is trial 2 with value: 0.21366987683227473.
+[I 2026-12-19 12:14:42,382] A new study created in memory with name: no-name-634cd214-76bf-4d44-a606-16c91e2237bf
+[I 2026-12-19 12:15:14,139] Trial 0 finished with value: 1.0884422050290956 and parameters: {'n_estimators': 169, 'lambda_l1': 0.027334069690310565, 'lambda_l2': 0.0026599310838681858, 'num_leaves': 112, 'feature_fraction': 0.7118273996694524, 'bagging_fraction': 0.8229470565333281, 'objective': 'l2', 'target_transforms_idx': 0, 'lags_idx': 0, 'lag_transforms_idx': 2}. Best is trial 0 with value: 1.0884422050290956.
+[I 2026-12-19 12:16:18,520] Trial 1 finished with value: 0.7806484472106227 and parameters: {'n_estimators': 920, 'lambda_l1': 0.15574964948467418, 'lambda_l2': 0.00014233583723829364, 'num_leaves': 722, 'feature_fraction': 0.5591372129344666, 'bagging_fraction': 0.819960510663762, 'objective': 'l2', 'target_transforms_idx': 3, 'lags_idx': 0, 'lag_transforms_idx': 1}. Best is trial 1 with value: 0.7806484472106227.
+[I 2026-12-19 12:16:37,727] Trial 2 finished with value: 0.5905186483744912 and parameters: {'n_estimators': 80, 'lambda_l1': 8.5760555256054e-05, 'lambda_l2': 0.0189968136862103, 'num_leaves': 2, 'feature_fraction': 0.8333833577228338, 'bagging_fraction': 0.8353189348090797, 'objective': 'l1', 'target_transforms_idx': 4, 'lags_idx': 1, 'lag_transforms_idx': 1}. Best is trial 2 with value: 0.5905186483744912.
+Test comparison:
+           model       weight_policy  n_origins  n_predictions      mae     rmse  mean_mase
+       AutoRidge              frozen         32           3072 0.350358 0.697265   1.178954
+   SeasonalNaive              frozen         32           3072 0.372719 0.775818   1.257609
+        AutoLGBM              frozen         32           3072 0.902125 1.412265   3.029356
+  MedianEnsemble prediction_ensemble         32           3072 0.385196 0.774422   1.297522
+WeightedEnsemble prediction_ensemble         32           3072 0.421427 0.745524   1.418163
+Boundaries: {'train_end': Timestamp('2019-04-08 19:30:00'), 'validation_start': Timestamp('2019-04-08 19:45:00'), 'validation_end': Timestamp('2019-05-11 17:30:00'), 'test_start': Timestamp('2019-05-11 17:45:00'), 'test_end': Timestamp('2019-06-13 15:45:00')}
+Inner windows: 91
+        model weight_policy  n_origins  n_predictions      mae     rmse  mean_mase
+SeasonalNaive        frozen         32           3072 0.508167 1.031854   2.000066
+    AutoRidge        frozen         32           3072 0.499290 0.961381   1.972805
+     AutoLGBM        frozen         32           3072 0.745221 1.216012   2.842934
+Selected: ['AutoRidge', 'SeasonalNaive', 'AutoLGBM']
+Ensemble weights: {'AutoRidge': 0.3769996900901958, 'SeasonalNaive': 0.37041433795760875, 'AutoLGBM': 0.25258597195219556}
+    model weight_policy  n_origins  n_predictions      mae     rmse  mean_mase
+AutoRidge        frozen         32           3072 0.350358 0.697265   1.178954

@@ -1,0 +1,25 @@
+{
+  "rows_per_model": {
+    "AutoLGBM": 3072,
+    "AutoRidge": 3072,
+    "SeasonalNaive": 3072
+  },
+  "duplicates_on_model_origin_ds_lead": 0,
+  "same_points_across_models": true,
+  "windows_per_model": {
+    "AutoLGBM": 32,
+    "AutoRidge": 32,
+    "SeasonalNaive": 32
+  },
+  "all_windows_have_96_points": true,
+  "lead_range_ok": true,
+  "ds_equals_origin_plus_lead": true,
+  "y_identical_across_models": true,
+  "y_matches_raw_csv": true,
+  "y_pred_finite": true,
+  "n_negative_predictions": {
+    "AutoLGBM": 1068,
+    "AutoRidge": 597
+  },
+  "abs_error_consistent": true
+}
