@@ -41,7 +41,7 @@ Linux/macOS 把 `.venv\Scripts\python` 换成 `.venv/bin/python`。若需代理�
 对每个 96 点窗口计算 `D = mean |nwp_globalirrad(t) − nwp_globalirrad(t−96)|`（预报辐照度较前一日的平均绝对变化，W/m²）。
 阈值取训练段 D 的中位数：从训练段首行起每 96 点切一段，略过首段（无前一段）和不满 96 点的尾段，共 97 段，**阈值 = 13.85 W/m²**。
 `D ≤ 阈值` 为小变化，否则为大变化。测试窗口按 `origin` 对齐，不按自然日截断。阈值在查看测试误差之前确定，之后未调整。
-D 衡量的是预报曲线的变化，不等于真实天气分类。
+D 衡量的是预报曲线的变化，不等于真实天气分类。官方 ML 适配器只向模型传入 `unique_id`、`ds`、`y`，NWP 只用于划分场景，不进入任何模型。
 
 测试段样本量：小变化 10 窗（960 点），大变化 22 窗（2,112 点）。测试段（5–6 月）大变化窗口占比明显高于训练段的 50%。
 
@@ -53,6 +53,7 @@ D 衡量的是预报曲线的变化，不等于真实天气分类。
 | `src/analyze.py` | 对齐与一致性检查、分场景 MAE/RMSE 表、与官方汇总核对、最大误差窗口及作图 |
 | `results/scenario_config.json` | 阈值、规则、边界、各组窗口数 |
 | `results/train_chunk_D.csv` · `results/test_window_scenarios.csv` | 训练段各段 D；测试窗口的 D 和分组 |
+| `results/ridge_two_day_fit.json` | AutoRidge 预测对前两天同刻实测的线性拟合（系数、R²、最大残差） |
 | `results/model_diagnostics.csv` | 三方法白天/夜间 MAE、预测最小最大值、明显负值个数 |
 | `results/alignment_checks.json` | 三模型同点、每窗 96 点、无重复、实测与原始 CSV 一致、预测均有限 |
 | `results/scenario_error_table.csv` | 三方法 × 两场景（及全部）的窗口数、点数、MAE、RMSE |

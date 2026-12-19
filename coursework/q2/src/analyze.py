@@ -111,6 +111,20 @@ def main() -> None:
     diag.to_csv(res / "model_diagnostics.csv")
     print(diag.round(4).to_string())
 
+    # 结构检验：官方适配器只给 ML 模型传 unique_id/ds/y（不含 NWP）。
+    # 检验 AutoRidge 预测是否等于前两天同刻实测的线性组合 a*y(t-1d) + b*y(t-2d)。
+    yy = raw.set_index("ds")["y"]
+    rd = fc[fc.model == "AutoRidge"]
+    X = np.column_stack([yy.reindex(rd.ds - pd.Timedelta(days=1)).to_numpy(),
+                         yy.reindex(rd.ds - pd.Timedelta(days=2)).to_numpy()])
+    coef, *_ = np.linalg.lstsq(X, rd.y_pred.to_numpy(), rcond=None)
+    resid = rd.y_pred.to_numpy() - X @ coef
+    fit = {"model": "AutoRidge", "form": "y_pred = a*y(t-1d) + b*y(t-2d), no intercept",
+           "a": float(coef[0]), "b": float(coef[1]),
+           "R2": float(1 - resid.var() / rd.y_pred.var()), "max_abs_resid": float(np.abs(resid).max())}
+    (res / "ridge_two_day_fit.json").write_text(json.dumps(fit, indent=2))
+    print("AutoRidge two-day fit:", {k: round(v, 4) if isinstance(v, float) else v for k, v in fit.items()})
+
     # 窗口级 MAE；三方法均值最高的窗口
     wmae = fc.groupby(["origin", "model"])["absolute_error"].mean().unstack()[MODELS]
     wmae["mean_of_3"] = wmae[MODELS].mean(axis=1)
