@@ -1,0 +1,3 @@
+[I 2026-12-19 11:48:49,068] Trial 0 finished with value: 0.2238749544227492 and parameters: {'fit_intercept': False, 'alpha': 6.028030997340368, 'target_transforms_idx': 5, 'lags_idx': 0, 'lag_transforms_idx': 1}. Best is trial 0 with value: 0.2238749544227492.
+[I 2026-12-19 11:48:49,068] Trial 1 finished with value: inf and parameters: {'fit_intercept': True, 'alpha': 8.326365835633831, 'target_transforms_idx': 2, 'lags_idx': 0, 'lag_transforms_idx': 0}. Best is trial 0 with value: 0.2238749544227492.
+[I 2026-12-19 11:48:59,789] Trial 2 finished with value: 0.21366987683227473 and parameters: {'fit_intercept': False, 'alpha': 4.562047171833269, 'target_transforms_idx': 5, 'lags_idx': 1, 'lag_transforms_idx': 0}. Best is trial 2 with value: 0.21366987683227473.
