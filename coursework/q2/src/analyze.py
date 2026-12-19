@@ -65,6 +65,9 @@ def main() -> None:
     fc = fc.merge(scen[["origin", "D", "scenario"]], on="origin", how="left", validate="many_to_one")
     assert fc["scenario"].notna().all()
 
+    # 本次运行三种单模型的全部测试预测，随结果一起入库（与主表同一轮）
+    fc.drop(columns=["D", "scenario"]).to_csv(res / "test_forecasts_3models.csv.gz", index=False)
+
     checks = check(fc, raw)
     (res / "alignment_checks.json").write_text(json.dumps(checks, indent=2, ensure_ascii=False, default=str))
     print(json.dumps(checks, indent=2, ensure_ascii=False, default=str))

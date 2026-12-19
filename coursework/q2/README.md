@@ -59,7 +59,7 @@ D 衡量的是预报曲线的变化，不等于真实天气分类。官方 ML �
 | `results/scenario_error_table.csv` | 三方法 × 两场景（及全部）的窗口数、点数、MAE、RMSE |
 | `results/mae_reconciliation.csv` | 分场景点加权 MAE 与 `test_comparison_scores.csv` 的差（≤1e-16） |
 | `results/window_mae.csv` | 每个测试窗口的三方法 MAE，按均值降序 |
-| `results/test_forecasts_3models.csv.gz` | 本次运行三种单模型的全部测试预测（已排除集成行） |
+| `results/test_forecasts_3models.csv.gz` | 由 `analyze.py` 从同一轮官方输出导出的三种单模型全部测试预测（已排除集成行），与主表同源 |
 | `results/official_run/` | 官方脚本输出精选：`selection.json`、验证/测试得分、分 lead 误差、运行日志 |
 | `figures/scenario_mae.png` · `figures/worst_window.png` · `figures/official_test_windows.png` | 场景 MAE 柱状图；最大误差窗口；官方脚本随机 5 窗图 |
 
