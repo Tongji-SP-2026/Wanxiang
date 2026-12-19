@@ -1,0 +1,17 @@
+{
+  "indicator": "mean |nwp_globalirrad(t) - nwp_globalirrad(t-96)| per 96-point window",
+  "threshold_rule": "median of train-segment chunk D (skip first chunk and incomplete tail)",
+  "threshold_W_m2": 13.852500000000001,
+  "n_train_chunks": 97,
+  "boundaries": {
+    "train_end": "2019-04-08T19:30:00",
+    "validation_start": "2019-04-08T19:45:00",
+    "validation_end": "2019-05-11T17:30:00",
+    "test_start": "2019-05-11T17:45:00",
+    "test_end": "2019-06-13T15:45:00"
+  },
+  "test_windows": {
+    "large": 22,
+    "small": 10
+  }
+}
