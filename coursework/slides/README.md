@@ -11,3 +11,12 @@
 | 第三题 | 第 5–6 页 | 研究假设、算法设计、验证与局限、主要结论 | 3 分 10 秒 |
 
 总时长 7 分钟，建议讲 6 分 40 秒，留 20 秒切换和收尾。试讲前检查图例、坐标、单位和引用，核对报告与 PPT 数字一致。区分 PVOD 测试误差和模拟场站本地验证误差。
+
+## 汇总结果
+
+- [`slides.pptx`](slides.pptx)：6 页，依次为第一题 2 页、第二题 2 页、第三题 2 页，演讲备注随页保留。
+- [`merge_slides.py`](merge_slides.py)：由三题的 `slides.pptx` 重新生成汇总 PPT（`python-pptx==1.0.2`）。各题改动后，在仓库根目录运行：
+
+```bash
+python coursework/slides/merge_slides.py coursework/q1/slides.pptx coursework/q2/slides.pptx coursework/q3/slides.pptx coursework/slides/slides.pptx
+```
