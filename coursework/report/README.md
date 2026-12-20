@@ -1,10 +1,11 @@
-# 实验报告汇总
+# 随机过程期末实验报告
 
-[协作说明](../README.md)　·　汇总人 `YeohZH`　·　使用 `q1-reproduction` 分支
+[阅读 PDF](report.pdf) · [下载可编辑的 Word 稿](report.docx)
 
-在三题的 PR 合并后同步 `origin/main`。从 [q1](../q1/)、[q2](../q2/)、[q3](../q3/) 取各自的 `report.md`、表格和原图，按题号汇总。本目录存放合并后的可编辑稿与 PDF。
+本报告按课程实验报告模板汇总三题的研究设计、预测方法、结果、成员分工和复跑说明。封面和分工表按 GitHub 账号署名。
 
-- 写明 GitHub 组织 `Tongji-SP-2026`、[小组 Fork](https://github.com/Tongji-SP-2026/Wanxiang) 和每位成员实际完成的工作。
-- 依次说明复现设置与结果、不同场景的误差及成因、自研算法假设与验证、局限和结论。
-- 在借鉴内容所在处标注引用，说明本组独立工作。参考文献包含作者、题名、年份及期刊、会议或预印本平台。
-- 对照实验文件核对数字和单位。环境与运行说明可链接到各题 README。检查可公开内容后提交。
+| 实验 | 结果与复现材料 |
+| --- | --- |
+| 第一题 · PVOD 滚动评测 | [复现说明](../q1/README.md) · [测试指标](../q1/results/test_comparison_scores.csv) |
+| 第二题 · 场景误差比较 | [复现说明](../q2/README.md) · [场景表](../q2/results/scenario_error_table.csv) · [昼夜误差](../q2/results/model_diagnostics.csv) |
+| 第三题 · 相似日校准 | [复现说明](../q3/README.md) · [分站与平均 nMAE](../q3/results/metrics.csv) |
