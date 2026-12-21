@@ -1,84 +1,37 @@
-# 随机过程期末作业 · 三人协作说明
+# 《随机过程》期末作业｜次日光伏功率预测的滚动评测与相似日校准
 
-[实验报告](report/) · [课堂汇报 PPT](slides/随机过程期末汇报_Tongji-SP-2026_次日光伏功率预测.pptx)
+[实验报告（PDF）](report/随机过程期末实验报告_Tongji-SP-2026_次日光伏功率预测.pdf) · [实验报告（Word）](report/随机过程期末实验报告_Tongji-SP-2026_次日光伏功率预测.docx) · [课堂汇报（PPT，11 页）](slides/随机过程期末汇报_Tongji-SP-2026_次日光伏功率预测.pptx)
 
-我们用 [Tongji-SP-2026/Wanxiang](https://github.com/Tongji-SP-2026/Wanxiang) 这一份组织仓库协作。**三个分支已经建好。每人使用自己的 GitHub 账号，在自己的分支提交，再向本组的 `main` 提 Pull Request（PR）。**
+提交小组为 [Tongji-SP-2026](https://github.com/Tongji-SP-2026)，项目仓库为 [Tongji-SP-2026/Wanxiang](https://github.com/Tongji-SP-2026/Wanxiang)。
 
-| 负责人 | 任务和目录 | 切换分支，在仓库根目录执行 | 汇总分工 |
-| --- | --- | --- | --- |
-| [YeohZH](https://github.com/YeohZH) | [第一题 · 工作流复现](q1/) | `git switch q1-reproduction` | 合并[实验报告](report/) |
-| [deansalim](https://github.com/deansalim) | [第二题 · 方法比较和误差分析](q2/) | `git switch q2-analysis` | 合并[汇报 PPT](slides/) |
-| [Shijieeeee](https://github.com/Shijieeeee) | [第三题 · 自主算法与验证](q3/) | `git switch q3-forecast` | 复核、合并 PR 和最终提交 |
+本组复现了明月·万象项目的光伏功率滚动评测流程，分析预报辐照度的日际变化如何影响不同模型的预测误差，并设计了利用次日气象预报和前一日实测波动的相似日校准算法。
 
-## 1. 下载代码，切到自己的分支
+## 主要结果
 
-首次使用时，在准备存放项目的文件夹里打开终端。
+| 题目 | 实验结果 | 数据与图表 |
+| --- | --- | --- |
+| 第一题　滚动评测 | 在 32 个测试窗口中，岭回归的平均绝对误差（MAE）为 0.3504 MW，较前日基线的 0.3727 MW 降低 6.00%。 | [测试指标](q1/results/test_comparison_scores.csv) · [首窗功率曲线](q1/figures/window_example.png) |
+| 第二题　场景误差分析 | 预报辐照度变化较小的 10 个窗口中，前日基线的 MAE 最低（0.160 MW）。变化较大的 22 个窗口中，岭回归的 MAE 最低（0.417 MW）。 | [三种模型的分场景误差](q2/results/scenario_error_table.csv) · [阴转晴案例](q2/figures/worst_window.png) |
+| 第三题　相似日校准 | 在 12 月的 12 个模拟站日上，完整模型的归一化平均绝对误差（nMAE）为 1.5364%，较原版岭回归的 1.8383% 相对降低 16.43%。单独加入前日波动特征后，平均 nMAE 降低 0.0244 个百分点。 | [分站与消融结果](q3/results/metrics.csv) · [逐站日误差](q3/results/case_errors.csv) |
 
-```bash
-git clone https://github.com/Tongji-SP-2026/Wanxiang.git
-cd Wanxiang
-```
+## 实验复现
 
-已经克隆过小组仓库的同学直接进入原来的 `Wanxiang` 文件夹。先检查工作区和远端。
+各题的复现说明列出了运行环境、依赖安装步骤、执行命令和预期输出。下文的文件路径均以仓库根目录为起点。
 
-```bash
-git status -sb
-git remote get-url origin
-git fetch origin
-```
+| 复现说明 | 运行环境与依赖 | 主要程序 |
+| --- | --- | --- |
+| [第一题](q1/README.md) | Python 3.11.18 · [依赖清单](q1/requirements.txt) | [滚动评测](q1/src/run.py) · [结果检查](q1/src/check.py) |
+| [第二题](q2/README.md) | Python 3.11.18 · LightGBM 4.6.0 · [依赖锁定文件](../packages/energy-expert/uv.lock) | [三模型评测](../packages/energy-expert/examples/pvod_models_pipeline.py) · [场景划分](q2/src/scenarios.py) · [误差分析](q2/src/analyze.py) |
+| [第三题](q3/README.md) | Python 3.12 · [依赖清单](q3/requirements.txt) | [课程评测入口](q3/src/run.py) · [自研算法](q3/src/solution.py) · [滚动验证与消融](q3/src/evaluate.py) · [接口检查](q3/src/check.py) |
 
-确认 `origin` 指向 `Tongji-SP-2026/Wanxiang`。如果之前下载的是上游原项目，请另选空目录克隆小组仓库，保留原来的文件。已有未提交改动时先保存好，再切换分支。
+**第一、二题**共用仓库内的 [PVOD 00 号场站数据](../packages/energy-expert/dataset/PVOD/station00.csv) 和[时间划分](q1/results/splits.csv)。采样间隔为 15 分钟，预测长度和滚动步长均为 96 个点。第二题仅用气象预报划分场景，三种模型的输入均为历史功率。
 
-**执行表格中自己那一条 `git switch` 命令**，然后运行 `git branch --show-current` 核对分支名。以后每次开工，在个人分支且工作区干净时运行 `git pull --ff-only`，同步自己的远端进度。
+**第三题**使用课程提供的三个模拟场站数据。请从课程学生包 `Wanxiang_PV_Student.zip` 中仅提取 `train.csv`，放入 `coursework/q3/src/`，保留仓库内的 `run.py` 和 `solution.py`。原始学生包及该数据文件未随仓库发布。验证时先将各站全天 MAE 除以该站装机容量，再对三站等权平均。
 
-## 2. 各自交哪些文件
+## 成员分工
 
-下面以第一题为例。第二题和第三题使用相同结构，把 `q1` 换成 `q2` 或 `q3`。
-
-| 位置 | 放什么 |
-| --- | --- |
-| `coursework/q1/src/` | 本题新增的实验、分析和绘图脚本，第三题的评测入口也放在本题 `src/` 下 |
-| `coursework/q1/results/` | 支撑报告的结果表、必要的配置和复现记录 |
-| `coursework/q1/figures/` | 可直接用于报告和幻灯片的原图，标明坐标、单位和图例 |
-| `coursework/q1/README.md` | 补全实际环境、依赖版本、数据位置、运行命令、关键参数和随机种子 |
-| `coursework/q1/report.md` | 自己的报告小节，含方法、实验设置、结果、局限和引用，可附 Word 源稿 |
-| `coursework/q1/slides.pptx` | 本题约两页幻灯片，附讲解要点 |
-
-**前两题的交接**　第一题先推送时间划分、命令、环境版本和一份结果样例。第二题可直接查看[第一题分支的结果目录](https://github.com/Tongji-SP-2026/Wanxiang/tree/q1-reproduction/coursework/q1/results)，核对后在自己分支跑三种模型。第三题独立使用课程学生包。
-
-本仓库公开可见。提交前检查文件内容、截图及 Git 提交邮箱。课程原始压缩包、模拟数据、私人信息、密钥、虚拟环境和模型缓存留在本地。程序生成的 `outputs/` 已被 Git 忽略，需交付的表和图请选好后复制到 `results/` 和 `figures/`。
-
-## 3. 提交并发起组内 PR
-
-在仓库根目录操作。下面是第一题的示例，其余两人分别使用 `git add -- coursework/q2`、`git add -- coursework/q3`。提交说明写本次实际完成的内容。
-
-```bash
-git status -sb
-git add -- coursework/q1
-git diff --cached --stat
-git commit -m "补充第一题滚动评测命令和验证排名"
-git push
-```
-
-提交前确认当前分支是自己的分支，暂存文件都属于本次工作。若 Git 提示分支分叉、合并冲突或拒绝推送，请保留现场，把报错和 `git status -sb` 发到组内，避免强推覆盖他人提交。
-
-推送后点自己的比较链接，再选 **Create pull request**。首次推送实际改动前，比较页显示没有差异是正常的。
-
-[第一题发起 PR](https://github.com/Tongji-SP-2026/Wanxiang/compare/main...q1-reproduction?expand=1) · [第二题发起 PR](https://github.com/Tongji-SP-2026/Wanxiang/compare/main...q2-analysis?expand=1) · [第三题发起 PR](https://github.com/Tongji-SP-2026/Wanxiang/compare/main...q3-forecast?expand=1)
-
-- **目标仓库和分支**　左侧 base 选 `Tongji-SP-2026/Wanxiang` 的 `main`。右侧 compare 选同一仓库下自己的分支。特别注意别把 PR 发到上游 `SLAI-wanxiang-automl`。
-- **PR 说明**　写明完成的工作、复跑命令、关键结果文件和待解决问题。还在修改时可先开 Draft。已有未合并 PR 时，继续向同一分支推送会更新该 PR。
-- **复核与合并**　第二题负责人复跑第一题，第三题负责人检查第二题的样本对齐，第一题负责人复跑第三题。组长核对后合并到 `main`，保留个人分支供后续汇总使用。
-
-## 4. 合并报告和 PPT
-
-各题 PR 合并后，汇总人在自己的干净分支运行以下命令，把三题的最新材料同步到本地。
-
-```bash
-git fetch origin
-git merge origin/main
-```
-
-若遇冲突先在组内核对。第一题负责人汇总到 [report/](report/)，用 `git add -- coursework/report` 暂存。第二题负责人汇总到 [slides/](slides/)，用 `git add -- coursework/slides` 暂存。分别提交、推送、再提组内 PR。合并前核对报告、幻灯片和结果表中的数字是否一致。
-
-课程截止为 **2026 年 12 月 23 日 17:00（北京时间）**。最终由组长核对仓库可访问性和可复现性，向助教邮箱发送[小组仓库链接](https://github.com/Tongji-SP-2026/Wanxiang)。
+| 成员 | 主要工作 | 交叉复核与汇总 |
+| --- | --- | --- |
+| 杨征航（[YeohZH](https://github.com/YeohZH)） | 复现滚动评测流程，核对数据划分与逐点误差 | 复跑第三题，汇总实验报告 |
+| 林仁浩（[deansalim](https://github.com/deansalim)） | 比较三种模型的分场景误差，分析阴转晴案例 | 复核第一题，整合课堂汇报材料 |
+| 郑诗洁（[Shijieeeee](https://github.com/Shijieeeee)，组长） | 设计相似日校准算法，开展滚动验证与消融实验 | 核对第二题的样本对齐，统筹实验、报告审校与代码合并 |
