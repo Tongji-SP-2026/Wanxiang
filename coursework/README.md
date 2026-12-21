@@ -1,5 +1,7 @@
 # 随机过程期末作业 · 三人协作说明
 
+[实验报告](report/) · [课堂汇报 PPT](slides/随机过程期末汇报_Tongji-SP-2026_次日光伏功率预测.pptx)
+
 我们用 [Tongji-SP-2026/Wanxiang](https://github.com/Tongji-SP-2026/Wanxiang) 这一份组织仓库协作。**三个分支已经建好。每人使用自己的 GitHub 账号，在自己的分支提交，再向本组的 `main` 提 Pull Request（PR）。**
 
 | 负责人 | 任务和目录 | 切换分支，在仓库根目录执行 | 汇总分工 |
